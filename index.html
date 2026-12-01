@@ -81,6 +81,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .count{position:absolute;right:-4px;bottom:-9%;background:var(--yellow);color:var(--on-yellow);border-radius:16px;padding:10px 16px;text-align:center;box-shadow:0 10px 24px rgba(40,44,107,.18)}
 .count{padding:12px 14px 10px}
 .cd{display:flex;gap:6px}
+.cd[hidden]{display:none}
 .cd div{background:rgba(255,255,255,.55);border-radius:10px;padding:6px 0 5px;min-width:52px}
 .count b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;font-weight:800}
 .cd span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-top:3px}
@@ -111,6 +112,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .notice b{color:#fff}
 .notice .nbtn{display:inline-flex;margin-top:14px;background:#fff;color:#C2571C;font-weight:700;font-size:15px;text-decoration:none;padding:9px 18px;border-radius:999px}
 .notice .nbtn:hover{opacity:.9}
+.notice.fin{cursor:pointer;user-select:none;transition:transform .15s}
+.notice.fin:hover{transform:translateY(-2px)}
+.notice.fin:active{transform:scale(.99)}
+.notice.fin strong{font-size:26px;line-height:1.2}
+.notice.fin .nbtn{white-space:nowrap}
+@media (max-width:480px){.notice.fin strong{font-size:20px}}
 
 /* sections */
 section.block{padding-block:72px}
@@ -311,13 +318,13 @@ footer{padding-block:48px 40px;border-top:1px solid var(--line)}
       <div class="fact"><small>Horario</small><strong>De 09:30 a 18:15</strong></div>
       <div class="fact"><small>Inscripciones</small><strong>Cerradas</strong></div>
     </div>
-    <div class="notice" role="note">
-      <div class="nicon" aria-hidden="true">👋</div>
+    <div class="notice confeti fin" role="button" tabindex="0" title="¡Pulsa!" aria-label="¡Gracias a todos/as! ¿Nos vemos en la segunda edición? Pulsa para lanzar confeti">
+      <div class="nicon" aria-hidden="true">🎉</div>
       <div>
-        <span class="ntag">¡BIENVENIDOS!</span>
-        <strong>Bienvenidos al I Simposio Internacional de Ciencias del Deporte</strong>
-        <p>Gracias a las más de 130 personas que vais a compartir con nosotros esta jornada. Os esperamos en la Facultad de Ciencias del Deporte: las acreditaciones abren a las 09:30 en el hall. Las inscripciones están cerradas.</p>
-        <a class="nbtn" href="#programa">Ver el programa del día</a>
+        <span class="ntag">¡HASTA LA PRÓXIMA!</span>
+        <strong>¡GRACIAS A TODOS/AS!<br>¿NOS VEMOS EN LA SEGUNDA EDICIÓN?</strong>
+        <p>Más de 200 personas hicisteis posible el I Simposio Internacional de Ciencias del Deporte. Gracias por vuestra energía, vuestros trabajos y vuestras ganas de aprender.</p>
+        <span class="nbtn">Pulsa para celebrarlo 🎊</span>
       </div>
     </div>
   </div>
