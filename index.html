@@ -272,10 +272,39 @@ footer{padding-block:48px 40px;border-top:1px solid var(--line)}
 .logos .lbl{flex-basis:100%;text-align:center;font-size:12px;font-weight:700;letter-spacing:2px;color:#5A5E8C;text-transform:uppercase}
 .made{text-align:right;margin-top:14px;font-size:13px;font-weight:500;color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px;color:var(--muted);font-size:14px}
+
+.gp{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:rgba(20,23,53,.62);backdrop-filter:blur(3px);animation:gpf .3s ease}
+.gp[hidden]{display:none}
+.gp-card{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#FFFAF4;color:#282C6B;border-radius:24px;text-align:center;padding:34px 28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:gpu .45s cubic-bezier(.2,1.3,.4,1)}
+.gp-card:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,#E8783A 0 20%,#2593C8 20% 40%,#F4BE3A 40% 60%,#A52E36 60% 80%,#AFC34F 80%)}
+.gp-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#F6EFE5;color:#282C6B;font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.gp-x:hover{background:#E9E1D6}
+.gp-card:focus{outline:none}
+.gp-logo{width:150px;height:auto;cursor:pointer;margin-top:4px}
+.gp-k{font-size:15px;font-weight:500;margin-top:8px}
+.gp-t{font-size:30px;font-weight:800;line-height:1.05;margin-top:2px}
+.gp-s{font-size:13px;color:#5A5E8C;margin-top:4px}
+.gp-msg{margin-top:20px;font-size:21px;font-weight:800;line-height:1.3}
+.gp-msg span{display:block;color:#C2571C;margin-top:4px}
+.gp-b{margin-top:22px;display:inline-flex;background:#282C6B;color:#FFFAF4;border:0;border-radius:999px;padding:12px 24px;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+@keyframes gpf{from{opacity:0}}@keyframes gpu{from{opacity:0;transform:translateY(24px) scale(.95)}}
+@media (max-width:480px){.gp-t{font-size:25px}.gp-msg{font-size:18px}.gp-logo{width:120px}}
 </style>
 
 </head>
 <body>
+
+<div class="gp" id="gracias" role="dialog" aria-modal="true" aria-labelledby="gp-msg">
+  <div class="gp-card" tabindex="-1">
+    <button class="gp-x" type="button" aria-label="Cerrar y ver la web">×</button>
+    <img class="gp-logo confeti" src="img/sports.png" alt="Logo del I Simposio Internacional de Ciencias del Deporte" title="¡Pincha!">
+    <div class="gp-k">I Simposio Internacional de</div>
+    <div class="gp-t">Ciencias del Deporte</div>
+    <div class="gp-s">Educación Física, Entrenamiento y Salud</div>
+    <p class="gp-msg" id="gp-msg">¡Muchas gracias a todos/as por asistir al evento!<span>¿Nos vemos en la II edición? :)</span></p>
+    <button class="gp-b" type="button">Ver la web</button>
+  </div>
+</div>
 <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <nav class="nav" aria-label="Secciones">
   <div class="wrap">
@@ -517,7 +546,7 @@ footer{padding-block:48px 40px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="eyebrow" style="--c:var(--green-t)">Pausa para comer · 14:15 – 16:15</div>
     <h2>Comida oficial del simposio</h2>
-    <p class="intro">Comparte la sobremesa con ponentes, organización y participantes. Plazas con inscripción previa.</p>
+    <p class="intro">Compartimos la sobremesa con ponentes, organización y participantes.</p>
     <div class="menu">
       <div class="menu-card">
         <div class="menu-top"><span>Menú</span><b>Viernes, 27 de noviembre · 14:15</b></div>
@@ -540,8 +569,8 @@ footer{padding-block:48px 40px;border-top:1px solid var(--line)}
       </div>
       <aside class="menu-cta">
         <div class="price"><b>12 €</b><span>por persona</span></div>
-        <p>Reserva tu plaza en el formulario de inscripción a la comida.</p>
-        <a class="btn" href="https://forms.gle/5JrQEnN4LsxUfTwD6" target="_blank" rel="noopener" style="background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)">Inscribirme a la comida ↗</a>
+        <p>La inscripción a la comida ya está cerrada.</p>
+        <span class="btn" aria-disabled="true" style="background:var(--soft);color:var(--muted);border-color:var(--line);cursor:default">Inscripción cerrada</span>
       </aside>
     </div>
 
@@ -663,6 +692,20 @@ footer{padding-block:48px 40px;border-top:1px solid var(--line)}
       if(alive)requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
+  }
+  window.__burst=burst;
+  var gp=document.getElementById('gracias');
+  if(gp){
+    var lastF=document.activeElement;
+    function rain(){var w=innerWidth,h=innerHeight;burst(w*.5,h*.45);setTimeout(function(){burst(w*.2,h*.6)},180);setTimeout(function(){burst(w*.8,h*.6)},360);}
+    function close(){gp.hidden=true;document.body.style.overflow='';if(lastF&&lastF.focus)lastF.focus();}
+    document.body.style.overflow='hidden';
+    gp.querySelector('.gp-card').focus();
+    setTimeout(rain,250);
+    gp.querySelector('.gp-x').addEventListener('click',close);
+    gp.querySelector('.gp-b').addEventListener('click',close);
+    gp.addEventListener('click',function(e){if(e.target===gp)close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!gp.hidden)close();});
   }
   document.querySelectorAll('.confeti').forEach(function(img){
     img.addEventListener('click',function(e){
